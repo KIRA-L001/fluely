@@ -23,7 +23,7 @@ import { logger } from "./logger"
 
 // Groq's vision-capable model, used to analyze screenshots when the active Groq
 // chat model is text-only. Keeps vision on Groq (fast, generous free tier).
-const GROQ_VISION_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct"
+const GROQ_VISION_MODEL = "qwen/qwen3.6-27b"
 
 export class ProviderManager {
   private settings: SettingsStore
@@ -120,7 +120,7 @@ export class ProviderManager {
    * Pick a provider that can handle images. Many fast chat models (e.g. Groq's
    * llama-3.1-8b-instant) are text-only and reject image content, so we route
    * screenshots to a vision-capable model instead:
-   *   - Groq  -> Groq's own Llama-4 vision model (no Gemini quota used)
+   *   - Groq  -> Groq's own qwen vision model (no Gemini quota used)
    *   - OpenAI/Gemini/Ollama -> the active model (assumed multimodal, e.g.
    *     gpt-4o / gemini / llava); if all else fails, fall back to Gemini.
    */

@@ -14,7 +14,9 @@ import { logger } from "../lib/logger"
 // speech threshold can be low. SILENCE_MS is how long a pause must last before
 // we treat an utterance as finished.
 const SPEECH_LEVEL = 0.05
-const SILENCE_MS = 2500
+// ponytail: fixed end-of-utterance pause. 1200ms trades a little mid-sentence
+// risk for ~1.3s faster replies; raise if it cuts people off.
+const SILENCE_MS = 1200
 const MIN_SEGMENT_BYTES = 2500
 
 interface Options {

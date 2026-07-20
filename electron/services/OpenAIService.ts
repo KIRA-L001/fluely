@@ -136,6 +136,9 @@ export class OpenAIService implements AIProvider {
   }
 
   private async request(body: object, signal: AbortSignal): Promise<Response> {
+    // gpt-oss models are reasoning models: without this they spend seconds
+    // "thinking" before the first answer token. Low effort keeps replies snappy.
+    if (this.modelName.includes("gpt-oss")) body = { ...body, reasoning_effort: "low" }
     return fetch(`${this.baseUrl}/chat/completions`, {
       method: "POST",
       headers: {

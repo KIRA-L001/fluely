@@ -303,7 +303,9 @@ async function initializeApp() {
     // a helpful message.
     session.defaultSession.setDisplayMediaRequestHandler((_request, callback) => {
       desktopCapturer
-        .getSources({ types: ["screen"] })
+        // thumbnailSize 0 skips rendering a screenshot of every display, which
+        // is the slow part of getSources — we throw the video away anyway.
+        .getSources({ types: ["screen"], thumbnailSize: { width: 0, height: 0 } })
         .then((sources) => {
           if (!sources.length) return callback({})
           callback({ video: sources[0], audio: "loopback" })

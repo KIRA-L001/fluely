@@ -16,10 +16,10 @@ const MODEL_PRESETS: Record<ProviderId, string[]> = {
   // Fastest first. 8b-instant is the quickest; 70b-versatile trades a little
   // speed for stronger answers.
   groq: [
+    "openai/gpt-oss-120b",
     "llama-3.1-8b-instant",
     "llama-3.3-70b-versatile",
-    "openai/gpt-oss-20b",
-    "moonshotai/kimi-k2-instruct"
+    "openai/gpt-oss-20b"
   ],
   openai: ["gpt-4o", "gpt-4o-mini", "gpt-4.1", "gpt-4.1-mini", "o4-mini"],
   ollama: ["llama3.2", "llava", "mistral", "codellama", "qwen2.5"]
@@ -123,6 +123,8 @@ export const SettingsPage: React.FC = () => {
             value={draft.model}
             onChange={(e) => set("model", e.target.value)}
             onBlur={() => commit({ model: draft.model })}
+            // Enter must also commit — losing the edit on close was a silent bug.
+            onKeyDown={(e) => e.key === "Enter" && commit({ model: (e.target as HTMLInputElement).value })}
           />
           <datalist id="model-presets">
             {presets.map((m) => (
